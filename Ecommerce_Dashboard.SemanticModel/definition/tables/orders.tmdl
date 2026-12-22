@@ -1,9 +1,9 @@
 table orders
-	lineageTag: bdb7f5b9-e3f3-483f-820e-61863d884d01
+	lineageTag: fd89dd03-7881-49e2-9221-eff93e39c810
 
 	column order_id
 		dataType: string
-		lineageTag: ca622f60-d183-4b6b-8ba0-e70492a0a6e0
+		lineageTag: 9a11f7bc-ef9f-4102-a5de-a7a58973f5f0
 		summarizeBy: none
 		sourceColumn: order_id
 
@@ -12,7 +12,7 @@ table orders
 	column customer_id
 		dataType: string
 		isHidden
-		lineageTag: ebc36165-e919-42b4-a7d4-80a14305d5f1
+		lineageTag: d4b9c3aa-8d60-4898-8c69-1d719ec12143
 		summarizeBy: none
 		sourceColumn: customer_id
 
@@ -20,7 +20,7 @@ table orders
 
 	column order_status
 		dataType: string
-		lineageTag: fb651699-e1a4-4519-97f9-9b16bbdd182a
+		lineageTag: ba3216f0-b465-46e2-913a-7e881cf3690d
 		summarizeBy: none
 		sourceColumn: order_status
 
@@ -29,52 +29,62 @@ table orders
 	column order_purchase_timestamp
 		dataType: dateTime
 		formatString: yyyy-mm-dd hh:nn:ss
-		lineageTag: 800760d6-7566-4fbd-8ae1-39b95f555f50
+		lineageTag: dec59b38-8558-475e-98b6-51bea3ea85c1
 		summarizeBy: none
 		sourceColumn: order_purchase_timestamp
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column order_approved_at
 		dataType: dateTime
 		formatString: yyyy-mm-dd hh:nn:ss
-		lineageTag: 9df2f3b2-eb0a-4d70-9a77-d56e3fe27aa0
+		lineageTag: 3ce036a6-d343-405a-b79c-7ca477864195
 		summarizeBy: none
 		sourceColumn: order_approved_at
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column order_delivered_carrier_date
 		dataType: dateTime
 		formatString: yyyy-mm-dd hh:nn:ss
-		lineageTag: 18ce7520-b54b-43ca-9523-9d93f816aa17
+		lineageTag: 0515662d-5831-4338-86da-f7a4c37f900b
 		summarizeBy: none
 		sourceColumn: order_delivered_carrier_date
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column order_delivered_customer_date
 		dataType: dateTime
 		formatString: yyyy-mm-dd hh:nn:ss
-		lineageTag: 495ad49a-9bbe-41b5-ba13-7a6ba65f1d4b
+		lineageTag: 93e7321b-db02-4c7e-875a-3a3785494c1f
 		summarizeBy: none
 		sourceColumn: order_delivered_customer_date
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column order_estimated_delivery_date
 		dataType: dateTime
 		formatString: yyyy-mm-dd
-		lineageTag: 263d5d48-3d14-4fbb-ae58-ec09976c32de
+		lineageTag: ea10b930-5cce-4c0d-83c0-c331ef4c9b08
 		summarizeBy: none
 		sourceColumn: order_estimated_delivery_date
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column 'Purchase Date'
 		dataType: dateTime
 		formatString: yyyy-mm-dd
-		lineageTag: 7b4a65e2-8d96-49ba-b8f8-1a3790a93173
+		lineageTag: 4d3164d3-c4e6-46ff-8a4d-2ed57b0daba2
 		summarizeBy: none
 		sourceColumn: Purchase Date
 
@@ -84,7 +94,7 @@ table orders
 
 	column 'Is Delivered'
 		dataType: boolean
-		lineageTag: 7e602e1b-b99f-4f84-9593-526b44d6c29b
+		lineageTag: d0746105-2b5a-4544-8c7a-72751d0ffb98
 		summarizeBy: none
 		sourceColumn: Is Delivered
 
@@ -93,7 +103,7 @@ table orders
 	column 'Delivery Days'
 		dataType: int64
 		formatString: 0
-		lineageTag: fcf60edd-934e-4fb1-bbb2-eb332fcab875
+		lineageTag: bd86f801-5fdf-4d05-ac5c-c8ccf7157652
 		summarizeBy: none
 		sourceColumn: Delivery Days
 
@@ -101,7 +111,7 @@ table orders
 
 	column 'Late Flag'
 		dataType: boolean
-		lineageTag: 01e6aba5-a902-4289-9562-2e1981324c45
+		lineageTag: 4ae68987-516d-4f40-b3c3-4c5a08b9969e
 		summarizeBy: none
 		sourceColumn: Late Flag
 
@@ -109,7 +119,7 @@ table orders
 
 	column 'Delivery Status'
 		dataType: string
-		lineageTag: 3ed41a88-bff8-4d44-8c07-7b3fedd64dc8
+		lineageTag: ace713d5-b6c6-422e-97ad-5578d2ef3eb9
 		summarizeBy: none
 		sourceColumn: Delivery Status
 

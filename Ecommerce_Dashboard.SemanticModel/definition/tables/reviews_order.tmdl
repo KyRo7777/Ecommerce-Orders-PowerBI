@@ -1,10 +1,10 @@
 table reviews_order
-	lineageTag: 68f78480-3f7b-40ef-bfed-4c49226db9ac
+	lineageTag: 381ea081-14c1-4121-b25f-4ecfc3f5d53d
 
 	column order_id
 		dataType: string
 		isHidden
-		lineageTag: d197fda7-8de6-46e2-822e-0fc5faf79924
+		lineageTag: dd1b7663-402e-42d5-ad06-18f9f701322d
 		summarizeBy: none
 		sourceColumn: order_id
 
@@ -13,7 +13,7 @@ table reviews_order
 	column review_score
 		dataType: double
 		formatString: 0.00
-		lineageTag: a835e8de-6224-43a0-9abc-860694dc2e2c
+		lineageTag: 00e08529-7dfe-443f-b327-05cdf168ae96
 		summarizeBy: none
 		sourceColumn: review_score
 
@@ -22,7 +22,7 @@ table reviews_order
 	column Reviews
 		dataType: int64
 		formatString: 0
-		lineageTag: a2506bd0-2447-4701-92b7-a4faf2a84410
+		lineageTag: 5348ff4c-398c-4b64-9671-ad7a5aeb9ee9
 		summarizeBy: sum
 		sourceColumn: Reviews
 

@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p3Review",
   "position": {
-    "x": 440,
+    "x": 24,
     "y": 466,
     "z": 39,
     "height": 222,

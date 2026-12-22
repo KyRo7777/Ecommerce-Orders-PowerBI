@@ -1,10 +1,10 @@
 table payments
-	lineageTag: bef48468-b187-4872-8dc3-9b5a1458e4d1
+	lineageTag: a313aead-19e5-4f32-9bc7-71ace73e4770
 
 	column order_id
 		dataType: string
 		isHidden
-		lineageTag: 5231bee8-ff86-417d-a98e-ae21ae0a2791
+		lineageTag: bd314bfb-f800-4554-922d-7dd3b5d530db
 		summarizeBy: none
 		sourceColumn: order_id
 
@@ -13,7 +13,7 @@ table payments
 	column payment_sequential
 		dataType: int64
 		formatString: 0
-		lineageTag: a026ef30-1765-4fdd-a711-0ac85df0a92b
+		lineageTag: bb5e9b3b-4cfe-4833-a990-69b4620d13bd
 		summarizeBy: none
 		sourceColumn: payment_sequential
 
@@ -21,7 +21,7 @@ table payments
 
 	column payment_type
 		dataType: string
-		lineageTag: 4a5434e6-e64e-467c-94f9-fc1da6bf4c7f
+		lineageTag: 2608790e-2850-4c1c-bb33-1a4cce595139
 		summarizeBy: none
 		sourceColumn: payment_type
 
@@ -30,7 +30,7 @@ table payments
 	column payment_installments
 		dataType: int64
 		formatString: 0
-		lineageTag: e25d377a-34ed-42ac-9bff-bd90843fa001
+		lineageTag: 451f4937-88c3-409c-8341-8c734c388ee0
 		summarizeBy: none
 		sourceColumn: payment_installments
 
@@ -39,7 +39,7 @@ table payments
 	column payment_value
 		dataType: decimal
 		formatString: \R\$ #,0.00
-		lineageTag: 0a10719a-c48b-44e5-978e-27de3fe29a7d
+		lineageTag: 83ea4585-4f16-4afa-bcfa-b0e0a5b01f17
 		summarizeBy: sum
 		sourceColumn: payment_value
 

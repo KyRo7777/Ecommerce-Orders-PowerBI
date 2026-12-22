@@ -1,10 +1,10 @@
 table reviews
-	lineageTag: b97313cf-dc70-40cb-8720-b74e23857e29
+	lineageTag: adac8dfd-65f9-458b-8e2e-78262901e3b3
 
 	column review_id
 		dataType: string
 		isHidden
-		lineageTag: 05af2d88-1b18-46d9-b37c-d95c060012de
+		lineageTag: c0eb102f-beb4-43c2-a078-6f9ed5181ccf
 		summarizeBy: none
 		sourceColumn: review_id
 
@@ -13,7 +13,7 @@ table reviews
 	column order_id
 		dataType: string
 		isHidden
-		lineageTag: 592b877c-4e44-4cc0-a48a-e957eee454de
+		lineageTag: aacefbb1-1b1c-4939-95a7-c0d6639c1e25
 		summarizeBy: none
 		sourceColumn: order_id
 
@@ -22,7 +22,7 @@ table reviews
 	column review_score
 		dataType: int64
 		formatString: 0
-		lineageTag: 152f46d7-8bf9-4548-9def-35b90954d66d
+		lineageTag: 7ad88931-fa42-41ae-b430-e7ace548b149
 		summarizeBy: none
 		sourceColumn: review_score
 
@@ -31,11 +31,13 @@ table reviews
 	column review_creation_date
 		dataType: dateTime
 		formatString: yyyy-mm-dd
-		lineageTag: 1b522cd8-8b8b-4b28-889b-4c91255ef235
+		lineageTag: 1fdaff12-a36c-4c56-8b3c-1294025f5db7
 		summarizeBy: none
 		sourceColumn: review_creation_date
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	partition reviews = m
 		mode: import

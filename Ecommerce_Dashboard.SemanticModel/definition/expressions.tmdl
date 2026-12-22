@@ -1,6 +1,6 @@
 /// Folder that holds the Olist CSV files. It must end with a backslash.
 expression DataFolder = "C:\Olist_Data\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
-	lineageTag: 668acf18-48f6-4b4b-962f-562fa8798a4a
+	lineageTag: 84f5b242-ff8d-438b-b32d-c1fdc2bb1ae2
 
 	annotation PBI_ResultType = Text
 

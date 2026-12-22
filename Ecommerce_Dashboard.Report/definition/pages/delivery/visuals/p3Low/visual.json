@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p3Low",
   "position": {
-    "x": 856,
+    "x": 440,
     "y": 466,
-    "z": 41,
+    "z": 40,
     "height": 222,
     "width": 400,
-    "tabOrder": 41
+    "tabOrder": 40
   },
   "visual": {
     "visualType": "clusteredBarChart",

@@ -156,7 +156,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 15 cities by revenue'"
+                  "Value": "'Top 12 cities by revenue'"
                 }
               }
             },
@@ -321,6 +321,19 @@
             }
           }
         }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     }
   },
@@ -388,7 +401,7 @@
                         }
                       }
                     ],
-                    "Top": 15
+                    "Top": 12
                   }
                 }
               },

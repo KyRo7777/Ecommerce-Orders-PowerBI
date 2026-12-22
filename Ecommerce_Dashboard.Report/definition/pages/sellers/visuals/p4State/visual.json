@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p4State",
   "position": {
-    "x": 440,
+    "x": 600,
     "y": 236,
     "z": 53,
     "height": 222,
-    "width": 400,
+    "width": 656,
     "tabOrder": 53
   },
   "visual": {
@@ -118,6 +118,19 @@
           },
           "selector": {
             "metadata": "order_items.Seller Count"
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
           }
         }
       ]

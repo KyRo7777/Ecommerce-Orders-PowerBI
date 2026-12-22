@@ -1,9 +1,9 @@
 table category_translation
-	lineageTag: 08d20f02-89e7-4824-b87f-c1b8963e7b6b
+	lineageTag: 90e507d2-d816-4912-8195-e9f3769b9a47
 
 	column product_category_name
 		dataType: string
-		lineageTag: 34884cb9-b306-4f2e-a2c2-35ea98724341
+		lineageTag: 8f24c4c7-18c8-47e1-867e-5b4f537f8f93
 		summarizeBy: none
 		sourceColumn: product_category_name
 
@@ -11,7 +11,7 @@ table category_translation
 
 	column product_category_name_english
 		dataType: string
-		lineageTag: 7d954c9f-b599-404c-9dbe-77d553331673
+		lineageTag: d8b18658-0cc4-478c-bc4e-3c5f02fcab3e
 		summarizeBy: none
 		sourceColumn: product_category_name_english
 
@@ -27,5 +27,5 @@ table category_translation
 				in
 				    Types
 
-	annotation PBI_ResultType = Exception
+	annotation PBI_ResultType = Table
 

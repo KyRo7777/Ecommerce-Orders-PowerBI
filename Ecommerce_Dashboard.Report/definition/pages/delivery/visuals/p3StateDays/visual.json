@@ -5,12 +5,12 @@
     "x": 24,
     "y": 236,
     "z": 37,
-    "height": 452,
-    "width": 400,
+    "height": 222,
+    "width": 610,
     "tabOrder": 37
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -108,7 +108,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -127,13 +127,6 @@
                       "Value": "'#5F6368'"
                     }
                   }
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
                 }
               }
             }
@@ -157,6 +150,19 @@
           },
           "selector": {
             "metadata": "order_items.Avg Delivery Days"
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
           }
         }
       ]

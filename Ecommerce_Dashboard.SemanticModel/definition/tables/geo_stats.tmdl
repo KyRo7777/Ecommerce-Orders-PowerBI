@@ -1,10 +1,10 @@
 table geo_stats
-	lineageTag: b2460beb-2c9d-4a3a-8b4f-93a6f1f3040f
+	lineageTag: adad9ac9-11ae-433e-bec4-aa9b1af69598
 
 	column 'Raw Rows'
 		dataType: int64
 		formatString: #,0
-		lineageTag: 397cb1d9-8222-491d-97dc-77d72ea7d6b2
+		lineageTag: 2dcb218c-4b03-4ad7-8b4c-f02bea468f29
 		summarizeBy: none
 		sourceColumn: Raw Rows
 
@@ -13,7 +13,7 @@ table geo_stats
 	column 'Distinct Rows'
 		dataType: int64
 		formatString: #,0
-		lineageTag: 02620e97-a82b-4148-a4c4-0d81472c7447
+		lineageTag: 5c8e2a47-40f6-4601-aba8-a385eb118a4c
 		summarizeBy: none
 		sourceColumn: Distinct Rows
 
@@ -22,7 +22,7 @@ table geo_stats
 	column 'Duplicate Rows'
 		dataType: int64
 		formatString: #,0
-		lineageTag: 36ff4f89-4100-4394-8d00-a9a5a2023954
+		lineageTag: 2aac8782-0483-47b2-90e9-8de1ff1eb5b1
 		summarizeBy: none
 		sourceColumn: Duplicate Rows
 

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p4Pareto",
   "position": {
-    "x": 856,
-    "y": 236,
+    "x": 936,
+    "y": 466,
     "z": 55,
-    "height": 452,
-    "width": 400,
+    "height": 222,
+    "width": 320,
     "tabOrder": 55
   },
   "visual": {
@@ -128,26 +128,6 @@
             }
           }
         }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "start": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "end": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          }
-        }
       ]
     },
     "visualContainerObjects": {
@@ -164,7 +144,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pareto: cumulative revenue share by seller percentile'"
+                  "Value": "'Pareto: revenue share by seller percentile'"
                 }
               }
             },
@@ -209,7 +189,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'The top 10% of sellers earn 67.5% of revenue'"
+                  "Value": "'Top 10% of sellers earn 67.5% of revenue'"
                 }
               }
             },

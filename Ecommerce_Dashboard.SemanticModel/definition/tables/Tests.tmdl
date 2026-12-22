@@ -1,5 +1,5 @@
 table Tests
-	lineageTag: fe3e4911-e540-4d89-84f1-49965135b89e
+	lineageTag: 8c7c4ea4-5279-48db-8678-85ac188bbeeb
 
 	/// The value this model gives for each guide check, worked out with live measures.
 	measure Found =
@@ -74,35 +74,35 @@ table Tests
 			            BLANK()),
 			        REMOVEFILTERS())
 		formatString: 0.000
-		lineageTag: 713a42a6-6e93-4c3b-920b-5db729ac89d3
+		lineageTag: 1a4e75e5-a4a5-4a5d-ac41-7a8e0b8a2fe7
 
 	measure Difference = IF(ISBLANK([Found]), BLANK(), [Found] - SELECTEDVALUE(Tests[Expected]))
 		formatString: +0.000;-0.000;0.000
-		lineageTag: daa2c128-90e9-4b94-8054-9bc0716baca2
+		lineageTag: 2ca5278c-3baf-451d-88f7-3cd004921ba7
 
 	measure Result =
 			VAR f = [Found]
 			VAR d = ABS(f - SELECTEDVALUE(Tests[Expected]))
 			RETURN IF(ISBLANK(f), BLANK(), IF(d <= SELECTEDVALUE(Tests[Tolerance]) + 0.0000001, "Match", "Differs (see note)"))
-		lineageTag: 80174720-220b-4170-b599-50c431e16e30
+		lineageTag: 68271cf4-1b0b-4be2-94b9-fc2384b440f5
 
 	measure 'Result Color' = IF([Result] = "Match", "#2E7D32", "#C62828")
-		lineageTag: 07a334ab-4fc5-45e0-a940-2b4ad847fa64
+		lineageTag: 29c51bc6-ef56-4e75-9e1b-e0ceb7e04fc9
 
 	measure 'Checks Matching' = COUNTROWS(FILTER(VALUES(Tests[Check ID]), [Result] = "Match"))
 		formatString: 0
-		lineageTag: 29ffd09d-01bf-4223-9f83-f412b936d0f4
+		lineageTag: 2c57a4b0-cd6c-443c-906c-56adf1e7c77a
 
 	measure 'Checks Total' = COUNTROWS(Tests)
 		formatString: 0
-		lineageTag: 71331414-2858-4e3a-b71e-5253b36e57af
+		lineageTag: ffaaa1d9-8f2f-4e66-9c12-d0f6a67e4f3c
 
 	measure 'Checks Summary' = FORMAT([Checks Matching], "0") & " of " & FORMAT([Checks Total], "0") & " guide values match the live model; each difference is explained in Note"
-		lineageTag: 450ba851-34c1-418e-87f8-ecab318b6f9d
+		lineageTag: 35b05ce3-f9e0-4701-b73b-0efe427152b7
 
 	column 'Check ID'
 		dataType: string
-		lineageTag: 6278ceae-f295-4590-acab-f5ed700c52dc
+		lineageTag: 54f235f0-1bf4-44a3-88a6-58a11a988e97
 		summarizeBy: none
 		sourceColumn: [Check ID]
 
@@ -112,7 +112,7 @@ table Tests
 		dataType: int64
 		isHidden
 		formatString: 0
-		lineageTag: 271dc846-e55f-4482-8a7d-1fc19482960d
+		lineageTag: 36b97b62-27e8-4cef-998e-a8d82fc7d666
 		summarizeBy: none
 		sourceColumn: [Order]
 
@@ -120,7 +120,7 @@ table Tests
 
 	column Area
 		dataType: string
-		lineageTag: 069b564c-2199-4e4c-ac26-b846843a2188
+		lineageTag: 3be6b3ba-41ae-44af-90ff-79e0fd44e505
 		summarizeBy: none
 		sourceColumn: [Area]
 
@@ -128,7 +128,7 @@ table Tests
 
 	column Check
 		dataType: string
-		lineageTag: 69ae57d4-5d0b-4199-ad21-d169db67a143
+		lineageTag: fc8dfdbc-826d-4604-80e3-fcf6e4acd4fe
 		summarizeBy: none
 		sourceColumn: [Check]
 
@@ -136,7 +136,7 @@ table Tests
 
 	column 'Guide says'
 		dataType: string
-		lineageTag: 162b67fe-066e-42bf-93e5-e5f8b6d5791f
+		lineageTag: b30036bf-aab3-4d22-b63f-4ee2a3c8b757
 		summarizeBy: none
 		sourceColumn: [Guide says]
 
@@ -145,7 +145,7 @@ table Tests
 	column Expected
 		dataType: double
 		formatString: 0.000
-		lineageTag: c24b8cdb-1f7c-42c8-8c83-18d65e2d0907
+		lineageTag: 26412a19-f5fd-4fc2-a323-47ea6c13bfd1
 		summarizeBy: none
 		sourceColumn: [Expected]
 
@@ -154,7 +154,7 @@ table Tests
 	column Tolerance
 		dataType: double
 		formatString: 0.000
-		lineageTag: 1b2de7b5-381f-463a-8b73-b3c5cb1a537b
+		lineageTag: 20686125-5584-4ab0-b263-a4eac1a800ca
 		summarizeBy: none
 		sourceColumn: [Tolerance]
 
@@ -162,7 +162,7 @@ table Tests
 
 	column Note
 		dataType: string
-		lineageTag: d9656780-c8c3-40c5-9185-a14c4d4184a5
+		lineageTag: 4680e6fd-27b4-45ce-8fb2-550dd65dc899
 		summarizeBy: none
 		sourceColumn: [Note]
 

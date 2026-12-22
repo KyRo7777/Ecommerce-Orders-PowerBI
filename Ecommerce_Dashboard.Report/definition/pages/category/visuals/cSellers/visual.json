@@ -154,7 +154,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 15 sellers in this category'"
+                  "Value": "'Top 12 sellers in this category'"
                 }
               }
             },
@@ -294,6 +294,19 @@
             }
           }
         }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     }
   },
@@ -361,7 +374,7 @@
                         }
                       }
                     ],
-                    "Top": 15
+                    "Top": 12
                   }
                 }
               },

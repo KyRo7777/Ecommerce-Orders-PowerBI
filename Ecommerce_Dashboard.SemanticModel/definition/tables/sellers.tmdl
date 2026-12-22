@@ -1,9 +1,9 @@
 table sellers
-	lineageTag: 169b2ac3-9cad-40cc-a9c2-a2d39702569a
+	lineageTag: 79333c6c-b0dd-4508-9a51-36dad4d9edfb
 
 	column seller_id
 		dataType: string
-		lineageTag: dc050fe9-9d1d-4119-9441-84a20e111c38
+		lineageTag: 8259c8eb-08f1-4f2a-aee2-b393cbf123a3
 		summarizeBy: none
 		sourceColumn: seller_id
 
@@ -12,7 +12,7 @@ table sellers
 	column seller_zip_code_prefix
 		dataType: int64
 		formatString: 0
-		lineageTag: e06ebe55-c19a-4973-a648-76333f31638c
+		lineageTag: cb82318a-2f2b-4936-97b1-4f58c6546ecb
 		summarizeBy: none
 		sourceColumn: seller_zip_code_prefix
 
@@ -20,7 +20,7 @@ table sellers
 
 	column seller_city
 		dataType: string
-		lineageTag: 092a46ca-b292-4dcb-b9a4-7d6340f0d62a
+		lineageTag: aa122509-83ed-4582-a9af-bd3dc44a2ea9
 		summarizeBy: none
 		sourceColumn: seller_city
 
@@ -28,7 +28,7 @@ table sellers
 
 	column seller_state
 		dataType: string
-		lineageTag: 2f680ce3-7681-48f8-9bc2-de4e4f4fd8b1
+		lineageTag: 257777bc-2fd7-4e0a-9825-7cef9a60bccc
 		summarizeBy: none
 		sourceColumn: seller_state
 
@@ -36,7 +36,7 @@ table sellers
 
 	column Seller
 		dataType: string
-		lineageTag: 72feabff-440f-45fb-ae9c-a1e3b5e73b3b
+		lineageTag: d0d19ec0-6697-492a-a6c3-d812b88d2020
 		summarizeBy: none
 		sourceColumn: Seller
 
@@ -45,7 +45,7 @@ table sellers
 	column 'Seller Revenue' = CALCULATE(SUM(order_items[price]))
 		dataType: decimal
 		formatString: \R\$ #,0
-		lineageTag: bd300190-d41e-41f7-b1ea-870d2a30ceb9
+		lineageTag: 66a6f2e9-4639-499e-8a9f-da0a30d82b42
 		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
@@ -53,7 +53,7 @@ table sellers
 	column 'Seller Rank' = RANKX(sellers, sellers[Seller Revenue], , DESC, Skip)
 		dataType: int64
 		formatString: 0
-		lineageTag: 2d59e5ef-20b6-4f6a-9615-0e0f8f3d3f7f
+		lineageTag: 33ac22bc-c28a-4a4b-ac8b-7b34c9fd349e
 		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
@@ -61,7 +61,7 @@ table sellers
 	column 'Seller Percentile' = ROUNDUP(DIVIDE(sellers[Seller Rank], COUNTROWS(ALL(sellers))) * 100, 0)
 		dataType: int64
 		formatString: 0
-		lineageTag: d48fb7ea-e57d-4ea5-9557-23e8006aa674
+		lineageTag: fea299f3-a11a-4621-aa84-c6521360ae8e
 		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic

@@ -3,11 +3,11 @@
   "name": "p3Dist",
   "position": {
     "x": 856,
-    "y": 236,
-    "z": 40,
+    "y": 466,
+    "z": 41,
     "height": 222,
     "width": 400,
-    "tabOrder": 40
+    "tabOrder": 41
   },
   "visual": {
     "visualType": "clusteredColumnChart",

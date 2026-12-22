@@ -1,10 +1,10 @@
 table customers
-	lineageTag: 5c6bf9dc-361b-403e-b704-d5d1e12cf61c
+	lineageTag: deaf0ffd-ca32-49c9-8d40-7932d556d9e6
 
 	column customer_id
 		dataType: string
 		isHidden
-		lineageTag: 33858514-75a2-478b-ad56-faaabb45fa44
+		lineageTag: 2a049cd1-0363-4a9f-8c18-a3fa314e1243
 		summarizeBy: none
 		sourceColumn: customer_id
 
@@ -12,7 +12,7 @@ table customers
 
 	column customer_unique_id
 		dataType: string
-		lineageTag: 4108093f-a689-484e-94c2-7282d5bcffff
+		lineageTag: 635c8e38-8733-4fb0-a31f-03f6d2ceb1a1
 		summarizeBy: none
 		sourceColumn: customer_unique_id
 
@@ -21,7 +21,7 @@ table customers
 	column customer_zip_code_prefix
 		dataType: int64
 		formatString: 0
-		lineageTag: b60177f0-6fd1-450c-9ac6-6078f469c667
+		lineageTag: af688036-acbb-41ad-a1d6-3b362e78325e
 		summarizeBy: none
 		sourceColumn: customer_zip_code_prefix
 
@@ -29,7 +29,7 @@ table customers
 
 	column customer_city
 		dataType: string
-		lineageTag: 0ed16781-8ed7-43bc-9810-b868d986a625
+		lineageTag: 7315be09-6b81-473f-8580-cbd04b4ec726
 		summarizeBy: none
 		sourceColumn: customer_city
 
@@ -37,7 +37,7 @@ table customers
 
 	column customer_state
 		dataType: string
-		lineageTag: c992a9fe-da70-4b44-8070-ae75f959462c
+		lineageTag: 19ed404c-a402-449f-ab96-6bd37f92e5c2
 		summarizeBy: none
 		sourceColumn: customer_state
 
@@ -46,7 +46,7 @@ table customers
 	column 'Orders Placed'
 		dataType: int64
 		formatString: 0
-		lineageTag: b706b410-b699-4e7c-b7a6-53cee909a52f
+		lineageTag: a791a541-152a-4015-906a-1262f54989d4
 		summarizeBy: none
 		sourceColumn: Orders Placed
 
@@ -54,7 +54,7 @@ table customers
 
 	column 'Customer Type'
 		dataType: string
-		lineageTag: dfe965d5-7c12-4754-8e12-9357c04e6404
+		lineageTag: 991d846b-451d-4b79-a193-9739576f96cf
 		summarizeBy: none
 		sourceColumn: Customer Type
 

@@ -1,10 +1,10 @@
 table geolocation_zip
-	lineageTag: cca8c009-44cc-47c0-a7a0-d6d3364e227c
+	lineageTag: 5ed59e77-c4fd-4f64-82bb-26764d6d618d
 
 	column geolocation_zip_code_prefix
 		dataType: int64
 		formatString: 0
-		lineageTag: 16af5a27-5d86-4340-a6c5-63eae25816c0
+		lineageTag: bc36fe4f-664e-4b63-a3e5-02cfc4a7220c
 		summarizeBy: none
 		sourceColumn: geolocation_zip_code_prefix
 
@@ -12,7 +12,7 @@ table geolocation_zip
 
 	column Latitude
 		dataType: double
-		lineageTag: ab649907-78df-4002-9f65-d179149e86cf
+		lineageTag: f9a9dec7-7727-43d1-9237-df527783e836
 		dataCategory: Latitude
 		summarizeBy: none
 		sourceColumn: Latitude
@@ -21,7 +21,7 @@ table geolocation_zip
 
 	column Longitude
 		dataType: double
-		lineageTag: 1c7fcf8e-db53-4bc6-b742-1b1270fdb0f6
+		lineageTag: 1b0e9168-8397-4b16-a52c-9e68d52cfae0
 		dataCategory: Longitude
 		summarizeBy: none
 		sourceColumn: Longitude
@@ -30,7 +30,7 @@ table geolocation_zip
 
 	column State
 		dataType: string
-		lineageTag: f165ef33-3925-4d3a-85e3-99375147b0d3
+		lineageTag: 47624b42-dc4e-4f41-aecd-bf5715877e61
 		summarizeBy: none
 		sourceColumn: State
 

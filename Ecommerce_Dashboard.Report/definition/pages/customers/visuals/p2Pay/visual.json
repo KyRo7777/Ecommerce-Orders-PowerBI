@@ -10,7 +10,7 @@
     "tabOrder": 23
   },
   "visual": {
-    "visualType": "donutChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -42,6 +42,24 @@
                       "Entity": "order_items"
                     }
                   },
+                  "Property": "Payment Share"
+                }
+              },
+              "queryRef": "order_items.Payment Share",
+              "nativeQueryRef": "Payment Share"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "order_items"
+                    }
+                  },
                   "Property": "Payment Records"
                 }
               },
@@ -61,7 +79,7 @@
                     "Entity": "order_items"
                   }
                 },
-                "Property": "Payment Records"
+                "Property": "Payment Share"
               }
             },
             "direction": "Descending"
@@ -80,33 +98,51 @@
                 }
               }
             },
-            "labelStyle": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Category, percent of total'"
-                }
-              }
-            },
             "fontSize": {
               "expr": {
                 "Literal": {
                   "Value": "9D"
                 }
               }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5F6368'"
+                    }
+                  }
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
             }
           }
         }
       ],
-      "legend": [
+      "dataPoint": [
         {
           "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F4E79'"
+                    }
+                  }
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "order_items.Payment Share"
           }
         }
       ]

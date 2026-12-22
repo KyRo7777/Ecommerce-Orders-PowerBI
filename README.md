@@ -13,15 +13,14 @@ An interactive Power BI report on about 100,000 orders from the Olist Brazilian 
   </tr>
   <tr>
     <td width="50%" valign="top"><a href="images/4_sellers.png"><img src="images/4_sellers.png" alt="Sellers"></a><br><b>Sellers</b><br>Top sellers, sellers by state, revenue vs review, Pareto curve</td>
-    <td width="50%" valign="top"><a href="images/7_tests.png"><img src="images/7_tests.png" alt="Tests"></a><br><b>Tests</b><br>64 guide values checked against live measures</td>
+    <td width="50%" valign="top"><a href="images/5_category_detail.png"><img src="images/5_category_detail.png" alt="Category detail"></a><br><b>Category detail</b><br>Drill-through page, here for <i>health beauty</i></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="images/5_category_detail.png"><img src="images/5_category_detail.png" alt="Category detail"></a><br><b>Category detail</b><br>Drill-through page, here for <i>health beauty</i></td>
-    <td width="50%" valign="top"><a href="images/6_seller_detail.png"><img src="images/6_seller_detail.png" alt="Seller detail"></a><br><b>Seller detail</b><br>Drill-through page, here for the top seller</td>
+    <td colspan="2" align="center"><a href="images/6_seller_detail.png"><img src="images/6_seller_detail.png" alt="Seller detail" width="50%"></a><br><b>Seller detail</b><br>Drill-through page, here for the top seller</td>
   </tr>
 </table>
 
-Click any picture to open it at full size.
+Click any picture to open it at full size. The Tests page is shown under [Checks](#checks).
 
 ## Key findings
 
@@ -62,9 +61,9 @@ Click any picture to open it at full size.
 | Page | Visuals |
 |---|---|
 | Sales overview | Revenue, orders, AOV and customer cards; monthly revenue and orders combo chart; top 10 categories; revenue by state |
-| Customers & payments | Payment type donut; installments histogram; one-time vs repeat customers; top 15 cities |
+| Customers & payments | Payment type shares (a bar chart rather than the guide's donut, so the 1.5% debit card share stays readable); installments histogram; one-time vs repeat customers; top 12 cities |
 | Delivery & satisfaction | Delivery days by state; late % by state; review score late vs on time; review distribution; 1-2 star share |
-| Sellers | Top 15 sellers; sellers by state; revenue vs review scatter; Pareto of seller revenue |
+| Sellers | Top 15 sellers; sellers by state; revenue vs review scatter (sellers with 30+ orders); Pareto of seller revenue |
 | Category detail, Seller detail | Drill-through pages (right-click a category or seller bar, then Drill through) |
 | Tests | Guide value, expected, live Found value, difference, result and note for 64 checks |
 
@@ -86,6 +85,8 @@ flowchart LR
 **Model.** `order_items` is the fact table. It links to `products`, `sellers` and `orders` (many to one); `orders` links to `customers` and `Calendar`. The order-level `payments_order` and `reviews_order` tables link one to one with `orders`, so payments never fan out the revenue. The raw `payments` and `reviews` tables sit beside them for record-level counts. The order to item link filters both ways so that category and seller slicers also filter orders, reviews and payments.
 
 ## Checks
+
+[![Tests page](images/7_tests.png)](images/7_tests.png)
 
 - **Tests page (in Power BI): 60 of 64 guide values match.** The 4 differences are the guide's own mistakes:
   - The reviews file has **99,224** rows, not 99,225.

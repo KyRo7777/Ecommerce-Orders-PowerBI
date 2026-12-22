@@ -1,10 +1,10 @@
 table products
-	lineageTag: 547d9f7d-f6b0-4bda-9b75-579f854cdfec
+	lineageTag: d165273d-7123-433d-abe1-50f9d38ca1dd
 
 	column product_id
 		dataType: string
 		isHidden
-		lineageTag: 0ffbd932-e99d-4024-a026-6e050d98f085
+		lineageTag: 008beddf-454f-46b8-8253-695f8783745b
 		summarizeBy: none
 		sourceColumn: product_id
 
@@ -12,7 +12,7 @@ table products
 
 	column product_category_name
 		dataType: string
-		lineageTag: d9534b6d-1c56-469f-917a-5aa5e661f2ca
+		lineageTag: 8682410d-4142-4a03-b124-c9073ef13707
 		summarizeBy: none
 		sourceColumn: product_category_name
 
@@ -21,7 +21,7 @@ table products
 	column product_name_length
 		dataType: int64
 		formatString: 0
-		lineageTag: 97bc2fbf-7215-4fab-bd61-2cd800ca65d7
+		lineageTag: 75fecd0e-aa75-442c-9829-a60b2a31d0da
 		summarizeBy: none
 		sourceColumn: product_name_length
 
@@ -30,7 +30,7 @@ table products
 	column product_description_length
 		dataType: int64
 		formatString: 0
-		lineageTag: b3d8be33-b08b-43a0-a72e-afaef67b925e
+		lineageTag: 143ae9da-065f-48dd-aa5b-99170091d980
 		summarizeBy: none
 		sourceColumn: product_description_length
 
@@ -39,7 +39,7 @@ table products
 	column product_photos_qty
 		dataType: int64
 		formatString: 0
-		lineageTag: 02b1db79-091c-4b58-b371-9c166d17e91e
+		lineageTag: f62c4945-2895-4b79-989d-82bcea9f622a
 		summarizeBy: none
 		sourceColumn: product_photos_qty
 
@@ -48,7 +48,7 @@ table products
 	column product_weight_g
 		dataType: int64
 		formatString: 0
-		lineageTag: cd381586-c87d-41ca-8332-ecec40ed145a
+		lineageTag: 722a18df-e47b-48d1-8b02-e6667a963202
 		summarizeBy: none
 		sourceColumn: product_weight_g
 
@@ -57,7 +57,7 @@ table products
 	column product_length_cm
 		dataType: int64
 		formatString: 0
-		lineageTag: 94625645-49d2-4689-bec6-f10c546fe9ee
+		lineageTag: 4698e028-253d-4c2d-89dc-e503537835c4
 		summarizeBy: none
 		sourceColumn: product_length_cm
 
@@ -66,7 +66,7 @@ table products
 	column product_height_cm
 		dataType: int64
 		formatString: 0
-		lineageTag: 159dae3e-f0f0-4383-a9b0-011606ddea0c
+		lineageTag: 26919ac8-bf89-444d-b27d-47cc5761e2be
 		summarizeBy: none
 		sourceColumn: product_height_cm
 
@@ -75,7 +75,7 @@ table products
 	column product_width_cm
 		dataType: int64
 		formatString: 0
-		lineageTag: 4b26cc6f-6331-4511-aa3f-5031361f55de
+		lineageTag: c2f1c887-c411-4b85-a42c-87c68ccf4ad0
 		summarizeBy: none
 		sourceColumn: product_width_cm
 
@@ -83,7 +83,7 @@ table products
 
 	column category_en
 		dataType: string
-		lineageTag: f302bc54-265a-4a34-bf48-821e5868b001
+		lineageTag: 7073bc2b-29a2-47b5-b940-13883a09ea70
 		summarizeBy: none
 		sourceColumn: category_en
 
