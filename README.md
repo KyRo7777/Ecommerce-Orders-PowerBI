@@ -6,14 +6,22 @@ An interactive Power BI report on about 100,000 orders from the Olist Brazilian 
 
 ## Gallery
 
-| | |
-|---|---|
-| ![Customers & payments](images/2_customers_payments.png) | ![Delivery & satisfaction](images/3_delivery_satisfaction.png) |
-| **Customers & payments**: payment types, installments, repeat buying, top cities | **Delivery & satisfaction**: delivery days and late share by state, reviews for late vs on-time orders |
-| ![Sellers](images/4_sellers.png) | ![Tests](images/7_tests.png) |
-| **Sellers**: top sellers, sellers by state, revenue vs review, Pareto curve | **Tests**: 64 guide values against live measures |
-| ![Category detail](images/5_category_detail.png) | ![Seller detail](images/6_seller_detail.png) |
-| **Category detail** (drill-through, here *health beauty*) | **Seller detail** (drill-through, here the top seller) |
+<table>
+  <tr>
+    <td width="50%" valign="top"><a href="images/2_customers_payments.png"><img src="images/2_customers_payments.png" alt="Customers & payments"></a><br><b>Customers & payments</b><br>Payment types, installments, repeat buying, top cities</td>
+    <td width="50%" valign="top"><a href="images/3_delivery_satisfaction.png"><img src="images/3_delivery_satisfaction.png" alt="Delivery & satisfaction"></a><br><b>Delivery & satisfaction</b><br>Delivery days and late share by state; reviews for late vs on-time orders</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="images/4_sellers.png"><img src="images/4_sellers.png" alt="Sellers"></a><br><b>Sellers</b><br>Top sellers, sellers by state, revenue vs review, Pareto curve</td>
+    <td width="50%" valign="top"><a href="images/7_tests.png"><img src="images/7_tests.png" alt="Tests"></a><br><b>Tests</b><br>64 guide values checked against live measures</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="images/5_category_detail.png"><img src="images/5_category_detail.png" alt="Category detail"></a><br><b>Category detail</b><br>Drill-through page, here for <i>health beauty</i></td>
+    <td width="50%" valign="top"><a href="images/6_seller_detail.png"><img src="images/6_seller_detail.png" alt="Seller detail"></a><br><b>Seller detail</b><br>Drill-through page, here for the top seller</td>
+  </tr>
+</table>
+
+Click any picture to open it at full size.
 
 ## Key findings
 
@@ -66,8 +74,8 @@ Every main page has slicers for purchase date, customer state, category and paym
 
 ```mermaid
 flowchart LR
-    A[9 Olist CSV files<br/>data/] --> B[Power Query<br/>types, English categories,<br/>delivery columns,<br/>one row per order for<br/>payments and reviews,<br/>geolocation dedupe]
-    B --> C[Star schema<br/>order_items fact,<br/>orders, products, sellers,<br/>customers, Calendar]
+    A[9 Olist CSV files<br/>data/] --> B[Power Query<br/>clean types, English categories,<br/>delivery and late flags,<br/>one row per order]
+    B --> C[Star schema<br/>order_items fact<br/>+ 5 dimensions]
     C --> D[41 DAX measures]
     D --> E[4 report pages<br/>+ 2 drill-through pages]
     D --> F[Tests page<br/>64 guide checks]
@@ -97,7 +105,7 @@ flowchart LR
 
 1. Install [Power BI Desktop](https://powerbi.microsoft.com/desktop) (Windows).
 2. Open `Ecommerce_Dashboard.pbix`. The data is inside, so it opens without a refresh.
-3. To refresh from the CSV files, put the `data/` folder somewhere and set the **DataFolder** parameter (Transform data, Manage parameters) to that folder, ending with a backslash. Then choose Refresh.
+3. To refresh from the CSV files, put the `data/` folder somewhere and set the **DataFolder** parameter (Transform data, then Manage parameters; the default is `C:\Olist_Data\`) to that folder, ending with a backslash. Then choose Refresh.
 4. To rerun the checks: `pip install pandas scipy`, then from the repo root run `python checks/guide_checks.py` and `python checks/powerbi_vs_pandas.py`.
 
 ## Data
