@@ -1,0 +1,41 @@
+relationship 0993dc89-341a-44bc-8b0e-a751be386221
+	crossFilteringBehavior: bothDirections
+	fromColumn: order_items.order_id
+	toColumn: orders.order_id
+
+relationship e44adc28-6c8f-498d-ba7a-d3c70cc2acaa
+	fromColumn: order_items.product_id
+	toColumn: products.product_id
+
+relationship 73616794-9619-47d6-90cb-d6a8d3697a8a
+	fromColumn: order_items.seller_id
+	toColumn: sellers.seller_id
+
+relationship f1668ace-cb5c-4d02-afab-06c3af88dd9e
+	fromColumn: orders.customer_id
+	toColumn: customers.customer_id
+
+relationship 42200425-2718-4dce-b01d-90e33950831b
+	fromColumn: orders.'Purchase Date'
+	toColumn: Calendar.Date
+
+relationship dcec4d17-b868-4fc1-ae75-c89634fcdf3a
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: payments_order.order_id
+	toColumn: orders.order_id
+
+relationship 316baffb-f672-4264-90a9-6f36bb51125d
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: reviews_order.order_id
+	toColumn: orders.order_id
+
+relationship adfb7030-1491-40a9-8b4d-ed0003eda10f
+	fromColumn: payments.order_id
+	toColumn: orders.order_id
+
+relationship 0cc9ee97-998c-4c26-95b1-fce5d2e82d67
+	fromColumn: reviews.order_id
+	toColumn: orders.order_id
+

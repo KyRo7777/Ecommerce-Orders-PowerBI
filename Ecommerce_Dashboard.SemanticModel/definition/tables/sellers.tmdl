@@ -1,0 +1,82 @@
+table sellers
+	lineageTag: 169b2ac3-9cad-40cc-a9c2-a2d39702569a
+
+	column seller_id
+		dataType: string
+		lineageTag: dc050fe9-9d1d-4119-9441-84a20e111c38
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_zip_code_prefix
+		dataType: int64
+		formatString: 0
+		lineageTag: e06ebe55-c19a-4973-a648-76333f31638c
+		summarizeBy: none
+		sourceColumn: seller_zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_city
+		dataType: string
+		lineageTag: 092a46ca-b292-4dcb-b9a4-7d6340f0d62a
+		summarizeBy: none
+		sourceColumn: seller_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_state
+		dataType: string
+		lineageTag: 2f680ce3-7681-48f8-9bc2-de4e4f4fd8b1
+		summarizeBy: none
+		sourceColumn: seller_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column Seller
+		dataType: string
+		lineageTag: 72feabff-440f-45fb-ae9c-a1e3b5e73b3b
+		summarizeBy: none
+		sourceColumn: Seller
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Seller Revenue' = CALCULATE(SUM(order_items[price]))
+		dataType: decimal
+		formatString: \R\$ #,0
+		lineageTag: bd300190-d41e-41f7-b1ea-870d2a30ceb9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Seller Rank' = RANKX(sellers, sellers[Seller Revenue], , DESC, Skip)
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d59e5ef-20b6-4f6a-9615-0e0f8f3d3f7f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Seller Percentile' = ROUNDUP(DIVIDE(sellers[Seller Rank], COUNTROWS(ALL(sellers))) * 100, 0)
+		dataType: int64
+		formatString: 0
+		lineageTag: d48fb7ea-e57d-4ea5-9557-23e8006aa674
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition sellers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "olist_sellers_dataset.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"seller_id", type text}, {"seller_zip_code_prefix", Int64.Type}, {"seller_city", type text}, {"seller_state", type text}}, "en-US"),
+				    City = Table.TransformColumns(Types, {{"seller_city", Text.Proper, type text}}),
+				    Label = Table.AddColumn(City, "Seller", each Text.Start([seller_id], 6) & " · " & [seller_city] & " (" & [seller_state] & ")", type text)
+				in
+				    Label
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,52 @@
+table geolocation_zip
+	lineageTag: cca8c009-44cc-47c0-a7a0-d6d3364e227c
+
+	column geolocation_zip_code_prefix
+		dataType: int64
+		formatString: 0
+		lineageTag: 16af5a27-5d86-4340-a6c5-63eae25816c0
+		summarizeBy: none
+		sourceColumn: geolocation_zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitude
+		dataType: double
+		lineageTag: ab649907-78df-4002-9f65-d179149e86cf
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column Longitude
+		dataType: double
+		lineageTag: 1c7fcf8e-db53-4bc6-b742-1b1270fdb0f6
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: f165ef33-3925-4d3a-85e3-99375147b0d3
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	partition geolocation_zip = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Binary.Decompress(File.Contents(DataFolder & "olist_geolocation_dataset.csv.gz"), Compression.GZip), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"geolocation_zip_code_prefix", Int64.Type}, {"geolocation_lat", type number}, {"geolocation_lng", type number}, {"geolocation_city", type text}, {"geolocation_state", type text}}, "en-US"),
+				    Distinct = Table.Distinct(Types),
+				    Grouped = Table.Group(Distinct, {"geolocation_zip_code_prefix"}, {{"Latitude", each List.Average([geolocation_lat]), type number}, {"Longitude", each List.Average([geolocation_lng]), type number}, {"State", each List.Mode([geolocation_state]), type text}})
+				in
+				    Grouped
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,244 @@
+table Tests
+	lineageTag: fe3e4911-e540-4d89-84f1-49965135b89e
+
+	/// The value this model gives for each guide check, worked out with live measures.
+	measure Found =
+			VAR c = SELECTEDVALUE(Tests[Check ID])
+			RETURN
+			    CALCULATE(
+			        SWITCH(c,
+			            "T01", COUNTROWS(orders) + 0,
+			            "T02", COUNTROWS(order_items) + 0,
+			            "T03", COUNTROWS(payments) + 0,
+			            "T04", COUNTROWS(reviews) + 0,
+			            "T05", COUNTROWS(customers) + 0,
+			            "T06", COUNTROWS(products) + 0,
+			            "T07", COUNTROWS(sellers) + 0,
+			            "T08", COUNTROWS(category_translation) + 0,
+			            "T09", SUM(geo_stats[Raw Rows]) / 1000000 + 0,
+			            "T10", SUM(geo_stats[Duplicate Rows]) + 0,
+			            "T11", COUNTROWS(FILTER(products, ISBLANK(products[product_category_name]))) + 0,
+			            "T12", COUNTROWS(FILTER(products, products[category_en] = "unknown")) + 0,
+			            "T13", DIVIDE(COUNTROWS(FILTER(orders, ISBLANK(orders[order_delivered_customer_date]))), COUNTROWS(orders)) * 100 + 0,
+			            "T14", MAXX(FILTER(ALL('Calendar'[Year Month]), 'Calendar'[Year Month] < "2017-01" || 'Calendar'[Year Month] > "2018-08"), [Orders]) + 0,
+			            "T15", [Revenue] / 1000000 + 0,
+			            "T16", [Orders] + 0,
+			            "T17", SUMX(VALUES(payments_order[Payment Type]), [Revenue]) - [Revenue] + 0,
+			            "T18", SUMX(VALUES(products[category_en]), [Revenue]) - [Revenue] + 0,
+			            "T19", [Delivered Orders] + 0,
+			            "T20", CALCULATE([Revenue], orders[order_id] = "e481f51cbdc54678b7cc49136f2d6af7") + 0,
+			            "T21", CALCULATE([Payment Value], orders[order_id] = "e481f51cbdc54678b7cc49136f2d6af7") + 0,
+			            "T22", CALCULATE([Avg Review], orders[order_id] = "e481f51cbdc54678b7cc49136f2d6af7") + 0,
+			            "T23", CALCULATE([Revenue], orders[order_id] = "8272b63d03f5f79c56e9e4120aec44ef") + 0,
+			            "T24", CALCULATE([Payment Value], orders[order_id] = "8272b63d03f5f79c56e9e4120aec44ef") + 0,
+			            "T25", CALCULATE([Avg Review], orders[order_id] = "8272b63d03f5f79c56e9e4120aec44ef") + 0,
+			            "T26", CALCULATE([Revenue], orders[order_id] = "fa65dad1b0e818e3ccc5cb0e39231352") + 0,
+			            "T27", CALCULATE([Payment Value], orders[order_id] = "fa65dad1b0e818e3ccc5cb0e39231352") + 0,
+			            "T28", CALCULATE([Avg Review], orders[order_id] = "fa65dad1b0e818e3ccc5cb0e39231352") + 0,
+			            "T29", CALCULATE([Avg Review], orders[Delivery Status] = "Late") + 0,
+			            "T30", CALCULATE([Avg Review], orders[Delivery Status] = "On time") + 0,
+			            "T31", IF(ABS([Review Welch t]) > 3.29, 1, 0) + 0,
+			            "T32", CALCULATE([Avg Delivery Days], customers[customer_state] = "SP") + 0,
+			            "T33", CALCULATE([Avg Delivery Days], customers[customer_state] = "RR") + 0,
+			            "T34", IF([Delivery ANOVA F] > 3, 1, 0) + 0,
+			            "T35", [Freight] / 1000000 + 0,
+			            "T36", [AOV] + 0,
+			            "T37", [AOV (orders with items)] + 0,
+			            "T38", [Median Order Value] + 0,
+			            "T39", CALCULATE([Orders], 'Calendar'[Year Month] = "2017-01") + 0,
+			            "T40", MINX(FILTER(ALL('Calendar'[Year Month]), 'Calendar'[Year Month] >= "2018-01" && 'Calendar'[Year Month] <= "2018-08"), [Orders]) + 0,
+			            "T41", MAXX(FILTER(ALL('Calendar'[Year Month]), 'Calendar'[Year Month] >= "2018-01" && 'Calendar'[Year Month] <= "2018-08"), [Orders]) + 0,
+			            "T42", DIVIDE(CALCULATE([Revenue], DATESBETWEEN('Calendar'[Date], DATE(2018, 1, 1), DATE(2018, 8, 31))), CALCULATE([Revenue], DATESBETWEEN('Calendar'[Date], DATE(2017, 1, 1), DATE(2017, 8, 31)))) + 0,
+			            "T43", IF(MAXX(TOPN(1, ALL('Calendar'[Year Month]), [Orders]), 'Calendar'[Year Month]) = "2017-11", 1, 0) + 0,
+			            "T44", CALCULATE([Orders], 'Calendar'[Year Month] = "2017-11") + 0,
+			            "T45", CALCULATE([Revenue], products[category_en] = "health beauty") / 1000000 + 0,
+			            "T46", CALCULATE([Revenue], products[category_en] = "watches gifts") / 1000000 + 0,
+			            "T47", CALCULATE([Revenue], products[category_en] = "bed bath table") / 1000000 + 0,
+			            "T48", CALCULATE([Revenue], products[category_en] = "sports leisure") / 1000000 + 0,
+			            "T49", CALCULATE([Revenue], products[category_en] = "computers accessories") / 1000000 + 0,
+			            "T50", DIVIDE(CALCULATE([Revenue], customers[customer_state] = "SP"), [Revenue]) * 100 + 0,
+			            "T51", DIVIDE(CALCULATE([Revenue], customers[customer_state] IN {"SP", "RJ", "MG"}), [Revenue]) * 100 + 0,
+			            "T52", CALCULATE([Payment Share], payments[payment_type] = "credit card") * 100 + 0,
+			            "T53", [Avg Installments (card)] + 0,
+			            "T54", CALCULATE([Payment Share], payments[payment_type] = "boleto") * 100 + 0,
+			            "T55", CALCULATE([Payment Share], payments[payment_type] = "voucher") * 100 + 0,
+			            "T56", [Repeat Rate] * 100 + 0,
+			            "T57", [Avg Delivery Days] + 0,
+			            "T58", [Median Delivery Days] + 0,
+			            "T59", [Late %] * 100 + 0,
+			            "T60", IF(MINX(FILTER(VALUES(customers[customer_state]), customers[customer_state] IN {"AM", "AP", "RR"}), ROUND([Avg Delivery Days], 0)) >= 26 && MAXX(FILTER(VALUES(customers[customer_state]), customers[customer_state] IN {"AM", "AP", "RR"}), ROUND([Avg Delivery Days], 0)) <= 29, 1, 0) + 0,
+			            "T61", CALCULATE([Low Review %], orders[Delivery Status] = "Late") * 100 + 0,
+			            "T62", CALCULATE([Low Review %], orders[Delivery Status] = "On time") * 100 + 0,
+			            "T63", [Top 10% Seller Share] * 100 + 0,
+			            "T64", [Cancel %] * 100 + 0,
+			            BLANK()),
+			        REMOVEFILTERS())
+		formatString: 0.000
+		lineageTag: 713a42a6-6e93-4c3b-920b-5db729ac89d3
+
+	measure Difference = IF(ISBLANK([Found]), BLANK(), [Found] - SELECTEDVALUE(Tests[Expected]))
+		formatString: +0.000;-0.000;0.000
+		lineageTag: daa2c128-90e9-4b94-8054-9bc0716baca2
+
+	measure Result =
+			VAR f = [Found]
+			VAR d = ABS(f - SELECTEDVALUE(Tests[Expected]))
+			RETURN IF(ISBLANK(f), BLANK(), IF(d <= SELECTEDVALUE(Tests[Tolerance]) + 0.0000001, "Match", "Differs (see note)"))
+		lineageTag: 80174720-220b-4170-b599-50c431e16e30
+
+	measure 'Result Color' = IF([Result] = "Match", "#2E7D32", "#C62828")
+		lineageTag: 07a334ab-4fc5-45e0-a940-2b4ad847fa64
+
+	measure 'Checks Matching' = COUNTROWS(FILTER(VALUES(Tests[Check ID]), [Result] = "Match"))
+		formatString: 0
+		lineageTag: 29ffd09d-01bf-4223-9f83-f412b936d0f4
+
+	measure 'Checks Total' = COUNTROWS(Tests)
+		formatString: 0
+		lineageTag: 71331414-2858-4e3a-b71e-5253b36e57af
+
+	measure 'Checks Summary' = FORMAT([Checks Matching], "0") & " of " & FORMAT([Checks Total], "0") & " guide values match the live model; each difference is explained in Note"
+		lineageTag: 450ba851-34c1-418e-87f8-ecab318b6f9d
+
+	column 'Check ID'
+		dataType: string
+		lineageTag: 6278ceae-f295-4590-acab-f5ed700c52dc
+		summarizeBy: none
+		sourceColumn: [Check ID]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 271dc846-e55f-4482-8a7d-1fc19482960d
+		summarizeBy: none
+		sourceColumn: [Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area
+		dataType: string
+		lineageTag: 069b564c-2199-4e4c-ac26-b846843a2188
+		summarizeBy: none
+		sourceColumn: [Area]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Check
+		dataType: string
+		lineageTag: 69ae57d4-5d0b-4199-ad21-d169db67a143
+		summarizeBy: none
+		sourceColumn: [Check]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Guide says'
+		dataType: string
+		lineageTag: 162b67fe-066e-42bf-93e5-e5f8b6d5791f
+		summarizeBy: none
+		sourceColumn: [Guide says]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Expected
+		dataType: double
+		formatString: 0.000
+		lineageTag: c24b8cdb-1f7c-42c8-8c83-18d65e2d0907
+		summarizeBy: none
+		sourceColumn: [Expected]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tolerance
+		dataType: double
+		formatString: 0.000
+		lineageTag: 1b2de7b5-381f-463a-8b73-b3c5cb1a537b
+		summarizeBy: none
+		sourceColumn: [Tolerance]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Note
+		dataType: string
+		lineageTag: d9656780-c8c3-40c5-9185-a14c4d4184a5
+		summarizeBy: none
+		sourceColumn: [Note]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tests = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Check ID", STRING, "Order", INTEGER, "Area", STRING, "Check", STRING, "Guide says", STRING, "Expected", DOUBLE, "Tolerance", DOUBLE, "Note", STRING,
+				    {
+				        {"T01", 1, "Dataset", "orders rows", "99,441", 99441, 0, ""},
+				        {"T02", 2, "Dataset", "order_items rows", "112,650", 112650, 0, ""},
+				        {"T03", 3, "Dataset", "payments rows", "103,886", 103886, 0, ""},
+				        {"T04", 4, "Dataset", "reviews rows", "99,225", 99225, 0, "The reviews file has 99,224 rows (pandas and the data profile agree). The guide is off by one."},
+				        {"T05", 5, "Dataset", "customers rows", "99,441", 99441, 0, ""},
+				        {"T06", 6, "Dataset", "products rows", "32,951", 32951, 0, ""},
+				        {"T07", 7, "Dataset", "sellers rows", "3,095", 3095, 0, ""},
+				        {"T08", 8, "Dataset", "category translation rows", "71", 71, 0, ""},
+				        {"T09", 9, "Dataset", "geolocation rows (millions)", "1.0 M", 1, 0.05, "1,000,163 rows."},
+				        {"T10", 10, "Cleaning", "geolocation duplicate rows removed", "261,831", 261831, 0, ""},
+				        {"T11", 11, "Cleaning", "products with no category", "610", 610, 0, ""},
+				        {"T12", 12, "Cleaning", "products shown as ""unknown""", "610", 610, 0, "Two categories (13 products) have no English name. A plain merge would make them ""unknown"" too (623); they keep their Portuguese name instead."},
+				        {"T13", 13, "Cleaning", "orders with no delivery date (%)", "3%", 3, 0.5, "2,965 orders."},
+				        {"T14", 14, "Cleaning", "largest edge month (orders)", "a handful", 10, 10, "Oct 2016 has 324 orders, more than a handful. Sep and Dec 2016 have 4 and 1, Sep and Oct 2018 have 16 and 4. Trend charts still use Jan 2017 - Aug 2018."},
+				        {"T15", 15, "Validation", "Revenue card (R$ M)", "13.59 M", 13.59, 0.005, ""},
+				        {"T16", 16, "Validation", "Orders card", "99,441", 99441, 0, ""},
+				        {"T17", 17, "Validation", "Revenue split by payment type minus total (R$)", "no fan-out", 0, 0.01, ""},
+				        {"T18", 18, "Validation", "Category totals minus grand total (R$)", "equal", 0, 0.01, "Includes ""unknown"" (R$179,535)."},
+				        {"T19", 19, "Validation", "Late % denominator (delivered orders with dates)", "96,470", 96470, 0, "Needs status ""delivered"" and a delivery date. Status alone gives 96,478."},
+				        {"T20", 20, "Validation", "Spot check e481f51c: revenue (R$)", "raw CSV 29.99", 29.99, 0.001, "Expected values for the spot checks come from the raw CSV files."},
+				        {"T21", 21, "Validation", "Spot check e481f51c: payment (R$)", "raw CSV 38.71", 38.71, 0.001, ""},
+				        {"T22", 22, "Validation", "Spot check e481f51c: review", "raw CSV 4", 4, 0.001, ""},
+				        {"T23", 23, "Validation", "Spot check 8272b63d (21 items): revenue (R$)", "raw CSV 31.80", 31.8, 0.001, ""},
+				        {"T24", 24, "Validation", "Spot check 8272b63d: payment (R$)", "raw CSV 196.11", 196.11, 0.001, ""},
+				        {"T25", 25, "Validation", "Spot check 8272b63d: review", "raw CSV 1", 1, 0.001, ""},
+				        {"T26", 26, "Validation", "Spot check fa65dad1 (29 payments): revenue (R$)", "raw CSV 392.55", 392.55, 0.001, ""},
+				        {"T27", 27, "Validation", "Spot check fa65dad1: payment (R$)", "raw CSV 457.99", 457.99, 0.001, ""},
+				        {"T28", 28, "Validation", "Spot check fa65dad1: review", "raw CSV 1", 1, 0.001, ""},
+				        {"T29", 29, "Hypothesis", "Avg review, late orders", "2.27", 2.27, 0.005, ""},
+				        {"T30", 30, "Hypothesis", "Avg review, on-time orders", "4.29", 4.29, 0.005, ""},
+				        {"T31", 31, "Hypothesis", "Welch t-test rejects H0 (1 = |t| > 3.29, p < 0.001)", "p ≈ 0, reject", 1, 0, "t = -100.7; scipy gives p = 0.0."},
+				        {"T32", 32, "Hypothesis", "SP avg delivery days", "8.3", 8.3, 0.05, ""},
+				        {"T33", 33, "Hypothesis", "RR avg delivery days", "29", 29, 0.5, ""},
+				        {"T34", 34, "Hypothesis", "ANOVA: states differ (1 = F > 3, p < 0.001)", "large differences", 1, 0, "F = 781.8 (26 and 96,443 degrees of freedom); scipy gives p = 0.0."},
+				        {"T35", 35, "Observation", "Freight (R$ M)", "2.25 M", 2.25, 0.005, ""},
+				        {"T36", 36, "Observation", "AOV, guide measure (R$)", "R$138", 138, 0.5, "The guide's own AOV measure divides by all 99,441 orders: R$136.68. R$138 is revenue over the 98,666 orders that have items (next check)."},
+				        {"T37", 37, "Observation", "AOV over orders with items (R$)", "R$138", 138, 0.5, ""},
+				        {"T38", 38, "Observation", "Median order value (R$)", "R$87", 87, 0.5, ""},
+				        {"T39", 39, "Observation", "Orders in Jan 2017", "800", 800, 0, ""},
+				        {"T40", 40, "Observation", "Lowest month, Jan-Aug 2018 (orders)", "about 6,500", 6500, 200, "June 2018 had 6,167 orders; the 2018 range is 6,167-7,269."},
+				        {"T41", 41, "Observation", "Highest month, Jan-Aug 2018 (orders)", "about 7,200", 7200, 200, "January 2018: 7,269."},
+				        {"T42", 42, "Observation", "Jan-Aug revenue, 2018 over 2017 (x)", "2.4x", 2.4, 0.05, ""},
+				        {"T43", 43, "Observation", "Nov 2017 is the top month (1 = yes)", "top month", 1, 0, ""},
+				        {"T44", 44, "Observation", "Orders in Nov 2017", "7,544", 7544, 0, ""},
+				        {"T45", 45, "Observation", "health beauty revenue (R$ M)", "1.26 M", 1.26, 0.005, ""},
+				        {"T46", 46, "Observation", "watches gifts revenue (R$ M)", "1.21 M", 1.21, 0.005, ""},
+				        {"T47", 47, "Observation", "bed bath table revenue (R$ M)", "1.04 M", 1.04, 0.005, ""},
+				        {"T48", 48, "Observation", "sports leisure revenue (R$ M)", "0.99 M", 0.99, 0.005, ""},
+				        {"T49", 49, "Observation", "computers accessories revenue (R$ M)", "0.91 M", 0.91, 0.005, ""},
+				        {"T50", 50, "Observation", "SP share of revenue (%)", "38%", 38, 0.5, ""},
+				        {"T51", 51, "Observation", "SP + RJ + MG share of revenue (%)", "63%", 63, 0.5, ""},
+				        {"T52", 52, "Observation", "Credit card share of payment records (%)", "74%", 74, 0.5, "By order (first payment) credit card is 76.9%."},
+				        {"T53", 53, "Observation", "Credit card avg installments", "3.5", 3.5, 0.05, ""},
+				        {"T54", 54, "Observation", "Boleto share of payment records (%)", "19%", 19, 0.5, ""},
+				        {"T55", 55, "Observation", "Voucher share of payment records (%)", "5.6%", 5.6, 0.05, "By order (first payment) voucher is only 1.6%: vouchers are often a second payment."},
+				        {"T56", 56, "Observation", "Repeat customers (%)", "3.1%", 3.1, 0.05, "2,997 of 96,096 real customers."},
+				        {"T57", 57, "Observation", "Avg delivery days", "12.1", 12.1, 0.05, "Whole days, as Duration.Days gives. Exact hours give 12.6."},
+				        {"T58", 58, "Observation", "Median delivery days", "10", 10, 0, ""},
+				        {"T59", 59, "Observation", "Late deliveries (%)", "6.8%", 6.8, 0.05, "Delivered date after estimated date, compared as dates. Comparing timestamps would give 8.1%."},
+				        {"T60", 60, "Observation", "AM, AP and RR each wait 26-29 days (1 = yes)", "26-29 days", 1, 0, "AM 26.0, AP 26.7, RR 29.0 days."},
+				        {"T61", 61, "Observation", "Late orders with 1-2 stars (%)", "62%", 62, 0.5, ""},
+				        {"T62", 62, "Observation", "On-time orders with 1-2 stars (%)", "9%", 9, 0.5, ""},
+				        {"T63", 63, "Observation", "Top 10% of sellers, share of revenue (%)", "67.5%", 67.5, 0.05, "309 of 3,095 sellers."},
+				        {"T64", 64, "Observation", "Cancelled or unavailable orders (%)", "1.2%", 1.2, 0.05, ""}
+				    })
+
+	annotation PBI_ResultType = Table
+

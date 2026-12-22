@@ -1,0 +1,29 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder","orders","order_items","payments","payments_order","reviews","reviews_order","customers","category_translation","products","sellers","geolocation_zip","geo_stats"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table orders
+ref table order_items
+ref table payments
+ref table payments_order
+ref table reviews
+ref table reviews_order
+ref table customers
+ref table category_translation
+ref table products
+ref table sellers
+ref table geolocation_zip
+ref table geo_stats
+ref table Calendar
+ref table Tests
+

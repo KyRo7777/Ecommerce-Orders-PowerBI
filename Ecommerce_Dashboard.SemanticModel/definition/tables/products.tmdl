@@ -1,0 +1,110 @@
+table products
+	lineageTag: 547d9f7d-f6b0-4bda-9b75-579f854cdfec
+
+	column product_id
+		dataType: string
+		isHidden
+		lineageTag: 0ffbd932-e99d-4024-a026-6e050d98f085
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_category_name
+		dataType: string
+		lineageTag: d9534b6d-1c56-469f-917a-5aa5e661f2ca
+		summarizeBy: none
+		sourceColumn: product_category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name_length
+		dataType: int64
+		formatString: 0
+		lineageTag: 97bc2fbf-7215-4fab-bd61-2cd800ca65d7
+		summarizeBy: none
+		sourceColumn: product_name_length
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_description_length
+		dataType: int64
+		formatString: 0
+		lineageTag: b3d8be33-b08b-43a0-a72e-afaef67b925e
+		summarizeBy: none
+		sourceColumn: product_description_length
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_photos_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: 02b1db79-091c-4b58-b371-9c166d17e91e
+		summarizeBy: none
+		sourceColumn: product_photos_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_weight_g
+		dataType: int64
+		formatString: 0
+		lineageTag: cd381586-c87d-41ca-8332-ecec40ed145a
+		summarizeBy: none
+		sourceColumn: product_weight_g
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_length_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: 94625645-49d2-4689-bec6-f10c546fe9ee
+		summarizeBy: none
+		sourceColumn: product_length_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_height_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: 159dae3e-f0f0-4383-a9b0-011606ddea0c
+		summarizeBy: none
+		sourceColumn: product_height_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_width_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b26cc6f-6331-4511-aa3f-5031361f55de
+		summarizeBy: none
+		sourceColumn: product_width_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_en
+		dataType: string
+		lineageTag: f302bc54-265a-4a34-bf48-821e5868b001
+		summarizeBy: none
+		sourceColumn: category_en
+
+		annotation SummarizationSetBy = Automatic
+
+	partition products = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "olist_products_dataset.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"product_category_name", "product_name_lenght", "product_description_lenght", "product_photos_qty", "product_weight_g", "product_length_cm", "product_height_cm", "product_width_cm"}),
+				    Types = Table.TransformColumnTypes(Blanks, {{"product_id", type text}, {"product_category_name", type text}, {"product_name_lenght", Int64.Type}, {"product_description_lenght", Int64.Type}, {"product_photos_qty", Int64.Type}, {"product_weight_g", Int64.Type}, {"product_length_cm", Int64.Type}, {"product_height_cm", Int64.Type}, {"product_width_cm", Int64.Type}}, "en-US"),
+				    Renamed = Table.RenameColumns(Types, {{"product_name_lenght", "product_name_length"}, {"product_description_lenght", "product_description_length"}}),
+				    Merged = Table.NestedJoin(Renamed, {"product_category_name"}, category_translation, {"product_category_name"}, "t", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(Merged, "t", {"product_category_name_english"}),
+				    // English name; two categories have no translation and keep their Portuguese name; blanks become "unknown"
+				    Category = Table.AddColumn(Expanded, "category_en", each Text.Replace(if [product_category_name_english] <> null then [product_category_name_english] else if [product_category_name] <> null then [product_category_name] else "unknown", "_", " "), type text),
+				    Removed = Table.RemoveColumns(Category, {"product_category_name_english"})
+				in
+				    Removed
+
+	annotation PBI_ResultType = Table
+

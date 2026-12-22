@@ -1,0 +1,85 @@
+table Calendar
+	lineageTag: e4f2952b-8a7b-4660-8a21-6dd0b23dfeeb
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 39d7b613-c4b3-4281-b0c2-5aed7de39fb9
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ff65207-55dc-4180-8676-9b3fa69b5c09
+		summarizeBy: none
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c2cad7e6-7970-4737-b4d7-041381ddb1cc
+		summarizeBy: none
+		sourceColumn: [Month No]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: 2ea944d1-1bed-4daf-91d5-abecbe635d2c
+		summarizeBy: none
+		sourceColumn: [Month]
+		sortByColumn: 'Month No'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month'
+		dataType: string
+		lineageTag: 6775aa75-84a8-4625-bf4b-af98cbb98aa2
+		summarizeBy: none
+		sourceColumn: [Year Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Start'
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 6bc4a85c-c4bc-42af-92aa-2420d11747af
+		summarizeBy: none
+		sourceColumn: [Month Start]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Trend Window'
+		dataType: string
+		lineageTag: fecc3313-a449-445f-ab7c-f09eaf73644d
+		summarizeBy: none
+		sourceColumn: [Trend Window]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+				    CALENDAR(DATE(2016, 9, 1), DATE(2018, 10, 31)),
+				    "Year", YEAR([Date]),
+				    "Month No", MONTH([Date]),
+				    "Month", FORMAT([Date], "mmm"),
+				    "Year Month", FORMAT([Date], "yyyy-mm"),
+				    "Month Start", DATE(YEAR([Date]), MONTH([Date]), 1),
+				    "Trend Window", IF([Date] >= DATE(2017, 1, 1) && [Date] <= DATE(2018, 8, 31), "Jan 2017 - Aug 2018", "Edge month"))
+
+	annotation PBI_ResultType = Table
+

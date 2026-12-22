@@ -1,0 +1,79 @@
+table customers
+	lineageTag: 5c6bf9dc-361b-403e-b704-d5d1e12cf61c
+
+	column customer_id
+		dataType: string
+		isHidden
+		lineageTag: 33858514-75a2-478b-ad56-faaabb45fa44
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: 4108093f-a689-484e-94c2-7282d5bcffff
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_zip_code_prefix
+		dataType: int64
+		formatString: 0
+		lineageTag: b60177f0-6fd1-450c-9ac6-6078f469c667
+		summarizeBy: none
+		sourceColumn: customer_zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_city
+		dataType: string
+		lineageTag: 0ed16781-8ed7-43bc-9810-b868d986a625
+		summarizeBy: none
+		sourceColumn: customer_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_state
+		dataType: string
+		lineageTag: c992a9fe-da70-4b44-8070-ae75f959462c
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Orders Placed'
+		dataType: int64
+		formatString: 0
+		lineageTag: b706b410-b699-4e7c-b7a6-53cee909a52f
+		summarizeBy: none
+		sourceColumn: Orders Placed
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Type'
+		dataType: string
+		lineageTag: dfe965d5-7c12-4754-8e12-9357c04e6404
+		summarizeBy: none
+		sourceColumn: Customer Type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition customers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "olist_customers_dataset.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"customer_id", type text}, {"customer_unique_id", type text}, {"customer_zip_code_prefix", Int64.Type}, {"customer_city", type text}, {"customer_state", type text}}, "en-US"),
+				    Counts = Table.Group(Types, {"customer_unique_id"}, {{"Orders Placed", each Table.RowCount(_), Int64.Type}}),
+				    Joined = Table.NestedJoin(Types, {"customer_unique_id"}, Counts, {"customer_unique_id"}, "c", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(Joined, "c", {"Orders Placed"}),
+				    CustType = Table.AddColumn(Expanded, "Customer Type", each if [Orders Placed] > 1 then "Repeat" else "One-time", type text),
+				    City = Table.TransformColumns(CustType, {{"customer_city", Text.Proper, type text}})
+				in
+				    City
+
+	annotation PBI_ResultType = Table
+

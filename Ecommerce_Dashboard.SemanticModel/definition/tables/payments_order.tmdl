@@ -1,0 +1,58 @@
+table payments_order
+	lineageTag: 48666b69-24ef-4933-b3f7-5fa7153e366a
+
+	column order_id
+		dataType: string
+		isHidden
+		lineageTag: f72a3073-a3ae-417f-a2f9-00372929edcd
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Value'
+		dataType: decimal
+		formatString: \R\$ #,0.00
+		lineageTag: c60be322-bd02-43e3-8017-6594add43e35
+		summarizeBy: sum
+		sourceColumn: Payment Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column Installments
+		dataType: int64
+		formatString: 0
+		lineageTag: 48004a7c-ddb1-441c-bd0c-5c03712db8f6
+		summarizeBy: none
+		sourceColumn: Installments
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Type'
+		dataType: string
+		lineageTag: cc3daa9c-eba3-479b-8348-b227293f9df5
+		summarizeBy: none
+		sourceColumn: Payment Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Records'
+		dataType: int64
+		formatString: 0
+		lineageTag: 64180fb7-08a3-4d03-b4e5-97f719eb0242
+		summarizeBy: sum
+		sourceColumn: Payment Records
+
+		annotation SummarizationSetBy = Automatic
+
+	partition payments_order = m
+		mode: import
+		source =
+				let
+				    Source = payments,
+				    Grouped = Table.Group(Source, {"order_id"}, {{"Payment Value", each List.Sum([payment_value]), Currency.Type}, {"Installments", each List.Max([payment_installments]), Int64.Type}, {"Payment Type", each Table.First(Table.Sort(_, {{"payment_sequential", Order.Ascending}}))[payment_type], type text}, {"Payment Records", each Table.RowCount(_), Int64.Type}})
+				in
+				    Grouped
+
+	annotation PBI_ResultType = Table
+

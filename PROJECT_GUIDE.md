@@ -2,7 +2,7 @@
 
 **Module:** Power BI  **Dataset:** [Olist Brazilian E-commerce](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) (CC BY-NC-SA 4.0)
 
-> **Data lives in [`../07_Ecommerce_Business_SQL/data/`](../07_Ecommerce_Business_SQL/data/)** (shared with project 07); column profile in [its DATA_PROFILE.md](../07_Ecommerce_Business_SQL/DATA_PROFILE.md).
+> **Data lives in [`data/`](data/)**; column profile in [DATA_PROFILE.md](DATA_PROFILE.md).
 > ⚠️ The bootcamp brief describes a **2023 Bangalore mobile-accessories company**. Olist is a stand-in with the same kind of order data. The method below works for either.
 
 ---

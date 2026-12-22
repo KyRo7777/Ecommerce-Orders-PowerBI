@@ -1,0 +1,284 @@
+table order_items
+	lineageTag: bf6efdd4-d62e-419f-8d18-90471fadb159
+
+	/// Item price only; freight is separate.
+	measure Revenue = SUM(order_items[price])
+		formatString: \R\$ #,0
+		displayFolder: 1 Sales
+		lineageTag: d302c09d-f29f-4f02-95c9-73f44f4b617c
+
+	/// Revenue in thousands, for tables.
+	measure 'Revenue (R$ K)' = DIVIDE([Revenue], 1000)
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: 39b4f00c-eda9-49e1-a62a-731eb4cc5d57
+
+	measure Freight = SUM(order_items[freight_value])
+		formatString: \R\$ #,0
+		displayFolder: 1 Sales
+		lineageTag: 8ad610a3-7f50-43f7-adf9-620bb4f41755
+
+	measure Orders = DISTINCTCOUNT(orders[order_id])
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: 7a03d07f-869f-4e37-8b72-f348c85520e8
+
+	/// Guide definition: revenue over every order, including the 775 orders with no items.
+	measure AOV = DIVIDE([Revenue], [Orders])
+		formatString: \R\$ #,0.00
+		displayFolder: 1 Sales
+		lineageTag: 52b50e27-0625-45f4-bfcb-7c012e3ee5bd
+
+	measure 'AOV (orders with items)' = DIVIDE([Revenue], DISTINCTCOUNT(order_items[order_id]))
+		formatString: \R\$ #,0.00
+		displayFolder: 1 Sales
+		lineageTag: 93d8a838-282b-4e61-b511-02e17d557e43
+
+	measure 'Median Order Value' = MEDIANX(VALUES(order_items[order_id]), CALCULATE(SUM(order_items[price])))
+		formatString: \R\$ #,0.00
+		displayFolder: 1 Sales
+		lineageTag: f6800f00-f867-441f-8504-3958fb8e5b73
+
+	measure 'Revenue PM' = CALCULATE([Revenue], DATEADD('Calendar'[Date], -1, MONTH))
+		formatString: \R\$ #,0
+		displayFolder: 1 Sales
+		lineageTag: 039351e3-494d-4c97-a458-3ffef7eb1e6b
+
+	measure 'Revenue MoM %' = DIVIDE([Revenue] - [Revenue PM], [Revenue PM])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 1 Sales
+		lineageTag: 5dfde629-b528-420b-b6de-9ba631532397
+
+	measure 'Cancel %' = DIVIDE(CALCULATE([Orders], orders[order_status] IN {"canceled", "unavailable"}), [Orders])
+		formatString: 0.0%
+		displayFolder: 1 Sales
+		lineageTag: 525a7d02-0d62-4448-a846-7fc49ba5d5b7
+
+	/// Real people (customer_unique_id). CROSSFILTER lets category and seller filters reach customers.
+	measure Customers = CALCULATE(DISTINCTCOUNT(customers[customer_unique_id]), CROSSFILTER(orders[customer_id], customers[customer_id], BOTH))
+		formatString: #,0
+		displayFolder: 2 Customers
+		lineageTag: ea6aba7f-0d63-462e-88eb-08fbce8ef8ea
+
+	measure 'Repeat Customers' =
+			CALCULATE(
+			    COUNTROWS(FILTER(VALUES(customers[customer_unique_id]), CALCULATE([Orders]) > 1)),
+			    CROSSFILTER(orders[customer_id], customers[customer_id], BOTH))
+		formatString: #,0
+		displayFolder: 2 Customers
+		lineageTag: 34ef0c9b-f9ac-40f2-8dc7-fb87a3baec31
+
+	measure 'Repeat Rate' = DIVIDE([Repeat Customers], [Customers])
+		formatString: 0.0%
+		displayFolder: 2 Customers
+		lineageTag: a3693f83-6db2-42c8-a03b-af58419330cf
+
+	measure 'Payment Records' = COUNTROWS(payments)
+		formatString: #,0
+		displayFolder: 3 Payments
+		lineageTag: c645bac3-7073-4eeb-ad4b-709ed7e5806c
+
+	measure 'Payment Share' = DIVIDE([Payment Records], CALCULATE([Payment Records], REMOVEFILTERS(payments[payment_type])))
+		formatString: 0.0%
+		displayFolder: 3 Payments
+		lineageTag: abd869d0-ac7d-43ca-bda3-bda2535db5ae
+
+	measure 'Avg Installments (card)' = CALCULATE(AVERAGE(payments[payment_installments]), payments[payment_type] = "credit card")
+		formatString: 0.0
+		displayFolder: 3 Payments
+		lineageTag: 09b1555d-4f70-4fed-8151-0a1a697b0932
+
+	measure 'Payment Value' = SUM(payments[payment_value])
+		formatString: \R\$ #,0
+		displayFolder: 3 Payments
+		lineageTag: 42a2c648-8a81-42f6-88f2-579225d719a1
+
+	/// Status "delivered" and a delivery date.
+	measure 'Delivered Orders' = CALCULATE([Orders], orders[Is Delivered] = TRUE())
+		formatString: #,0
+		displayFolder: 4 Delivery
+		lineageTag: 5dfeb5f8-09b6-4ae9-aae6-12913be79b13
+
+	measure 'Late Orders' = CALCULATE([Orders], orders[Late Flag] = TRUE())
+		formatString: #,0
+		displayFolder: 4 Delivery
+		lineageTag: 0b9dd2ce-e54f-4853-abe6-0dbd2b8f712a
+
+	measure 'Avg Delivery Days' = CALCULATE(AVERAGE(orders[Delivery Days]), orders[Is Delivered] = TRUE())
+		formatString: 0.0
+		displayFolder: 4 Delivery
+		lineageTag: 79e45f67-014f-4778-938a-be3ff030e431
+
+	measure 'Median Delivery Days' = CALCULATE(MEDIAN(orders[Delivery Days]), orders[Is Delivered] = TRUE())
+		formatString: 0.0
+		displayFolder: 4 Delivery
+		lineageTag: 608cb43b-24b1-4c06-b652-23282a9b8133
+
+	measure 'Late %' = DIVIDE([Late Orders], [Delivered Orders])
+		formatString: 0.0%
+		displayFolder: 4 Delivery
+		lineageTag: c36bf1cd-0d69-4922-98c6-1f452dc3a1e5
+
+	/// One score per order (the average when an order has several reviews).
+	measure 'Avg Review' = AVERAGE(reviews_order[review_score])
+		formatString: 0.00
+		displayFolder: 5 Reviews
+		lineageTag: 1fdcf8f2-61b7-4339-9fea-61a8d72d1d61
+
+	/// Share of reviewed orders with 1-2 stars.
+	measure 'Low Review %' = DIVIDE(CALCULATE(COUNTROWS(reviews_order), reviews_order[review_score] <= 2), COUNTROWS(reviews_order))
+		formatString: 0.0%
+		displayFolder: 5 Reviews
+		lineageTag: 040d0e57-53e8-40e0-a300-23e875c4f818
+
+	measure 'Review Rows' = COUNTROWS(reviews)
+		formatString: #,0
+		displayFolder: 5 Reviews
+		lineageTag: c6ad7fca-cc54-47cb-92de-11a9f25b5dc5
+
+	/// Welch t statistic, review score of late against on-time orders.
+	measure 'Review Welch t' =
+			VAR m1 = CALCULATE(AVERAGE(reviews_order[review_score]), orders[Delivery Status] = "Late")
+			VAR v1 = CALCULATE(VAR.S(reviews_order[review_score]), orders[Delivery Status] = "Late")
+			VAR n1 = CALCULATE(COUNTROWS(reviews_order), orders[Delivery Status] = "Late")
+			VAR m2 = CALCULATE(AVERAGE(reviews_order[review_score]), orders[Delivery Status] = "On time")
+			VAR v2 = CALCULATE(VAR.S(reviews_order[review_score]), orders[Delivery Status] = "On time")
+			VAR n2 = CALCULATE(COUNTROWS(reviews_order), orders[Delivery Status] = "On time")
+			RETURN DIVIDE(m1 - m2, SQRT(v1 / n1 + v2 / n2))
+		formatString: 0.00
+		displayFolder: 5 Reviews
+		lineageTag: 6ea78c40-df70-4af9-ba53-3036a82179c2
+
+	/// One-way ANOVA F statistic of delivery days across customer states.
+	measure 'Delivery ANOVA F' =
+			VAR g = ADDCOLUMNS(VALUES(customers[customer_state]),
+			    "@n", CALCULATE(COUNTROWS(orders), orders[Is Delivered] = TRUE()),
+			    "@m", [Avg Delivery Days],
+			    "@v", CALCULATE(VAR.S(orders[Delivery Days]), orders[Is Delivered] = TRUE()))
+			VAR g2 = FILTER(g, [@n] > 0)
+			VAR n = SUMX(g2, [@n])
+			VAR k = COUNTROWS(g2)
+			VAR grand = [Avg Delivery Days]
+			VAR ssb = SUMX(g2, [@n] * ([@m] - grand) ^ 2)
+			VAR ssw = SUMX(g2, ([@n] - 1) * [@v])
+			RETURN DIVIDE(ssb / (k - 1), ssw / (n - k))
+		formatString: #,0.0
+		displayFolder: 4 Delivery
+		lineageTag: e9023fb9-8268-49d9-adde-4400dfc69218
+
+	/// Sellers with at least one sale in the current filter.
+	measure Sellers = DISTINCTCOUNT(order_items[seller_id])
+		formatString: #,0
+		displayFolder: 6 Sellers
+		lineageTag: d32e4b65-0bce-4d5b-86b8-3b1dafc88e18
+
+	/// Registered sellers.
+	measure 'Seller Count' = COUNTROWS(sellers)
+		formatString: #,0
+		displayFolder: 6 Sellers
+		lineageTag: 9ca92e99-8bc3-4a20-bde8-e93efed189df
+
+	measure 'Revenue per Seller' = DIVIDE([Revenue], [Sellers])
+		formatString: \R\$ #,0
+		displayFolder: 6 Sellers
+		lineageTag: 87468956-0dc0-4963-adb0-13a0dae75d03
+
+	/// Share of revenue earned by the top 10% of sellers (309 of 3,095, ranked on all-time revenue).
+	measure 'Top 10% Seller Share' = DIVIDE(CALCULATE([Revenue], sellers[Seller Percentile] <= 10), [Revenue])
+		formatString: 0.0%
+		displayFolder: 6 Sellers
+		lineageTag: 7bad3081-b7f9-480c-89f5-3c5bc256d7a9
+
+	/// Pareto line: revenue share of all sellers up to this percentile.
+	measure 'Cumulative Revenue Share' =
+			VAR p = MAX(sellers[Seller Percentile])
+			RETURN DIVIDE(
+			    CALCULATE([Revenue], sellers[Seller Percentile] <= p, REMOVEFILTERS(sellers[Seller Percentile])),
+			    CALCULATE([Revenue], REMOVEFILTERS(sellers[Seller Percentile])))
+		formatString: 0%
+		displayFolder: 6 Sellers
+		lineageTag: 7a3c9ea1-05b0-4795-8b96-9da8e9381963
+
+	measure 'Selected Category' = SELECTEDVALUE(products[category_en], "All categories")
+		displayFolder: 7 Labels
+		lineageTag: d0f6929d-282f-468e-a303-22ba947201d4
+
+	measure 'Selected Seller' = SELECTEDVALUE(sellers[Seller], "All sellers")
+		displayFolder: 7 Labels
+		lineageTag: 2c257c1e-2ed5-4f2f-8611-c118fbdf4047
+
+	column order_id
+		dataType: string
+		isHidden
+		lineageTag: 4a4aa8f8-cb43-4d30-bd19-268b9f106109
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_item_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7168b132-257b-46a3-8f6f-db36e064a10c
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		isHidden
+		lineageTag: 277151a1-5f41-4a54-b56f-445a25d06d47
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		isHidden
+		lineageTag: 6dbca3fc-f0eb-4371-b8e6-2498b4d800c2
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_limit_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 69f10119-c237-4c6d-9450-ad37f73c2d27
+		summarizeBy: none
+		sourceColumn: shipping_limit_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column price
+		dataType: decimal
+		formatString: \R\$ #,0.00
+		lineageTag: 8732f668-940f-404d-9c51-79e9902459f9
+		summarizeBy: sum
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+	column freight_value
+		dataType: decimal
+		formatString: \R\$ #,0.00
+		lineageTag: f66df78f-a490-4d5b-a568-10aadcb2fe5a
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition order_items = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "olist_order_items_dataset.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"order_id", type text}, {"order_item_id", Int64.Type}, {"product_id", type text}, {"seller_id", type text}, {"shipping_limit_date", type datetime}, {"price", Currency.Type}, {"freight_value", Currency.Type}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,45 @@
+table geo_stats
+	lineageTag: b2460beb-2c9d-4a3a-8b4f-93a6f1f3040f
+
+	column 'Raw Rows'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 397cb1d9-8222-491d-97dc-77d72ea7d6b2
+		summarizeBy: none
+		sourceColumn: Raw Rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Distinct Rows'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 02620e97-a82b-4148-a4c4-0d81472c7447
+		summarizeBy: none
+		sourceColumn: Distinct Rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Duplicate Rows'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 36ff4f89-4100-4394-8d00-a9a5a2023954
+		summarizeBy: none
+		sourceColumn: Duplicate Rows
+
+		annotation SummarizationSetBy = Automatic
+
+	partition geo_stats = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Binary.Decompress(File.Contents(DataFolder & "olist_geolocation_dataset.csv.gz"), Compression.GZip), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"geolocation_zip_code_prefix", Int64.Type}, {"geolocation_lat", type number}, {"geolocation_lng", type number}, {"geolocation_city", type text}, {"geolocation_state", type text}}, "en-US"),
+				    Raw = Table.RowCount(Types),
+				    Unique = Table.RowCount(Table.Distinct(Types)),
+				    Result = #table(type table [Raw Rows = Int64.Type, Distinct Rows = Int64.Type, Duplicate Rows = Int64.Type], {{Raw, Unique, Raw - Unique}})
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

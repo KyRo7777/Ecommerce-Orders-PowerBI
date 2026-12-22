@@ -1,0 +1,41 @@
+table reviews_order
+	lineageTag: 68f78480-3f7b-40ef-bfed-4c49226db9ac
+
+	column order_id
+		dataType: string
+		isHidden
+		lineageTag: d197fda7-8de6-46e2-822e-0fc5faf79924
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_score
+		dataType: double
+		formatString: 0.00
+		lineageTag: a835e8de-6224-43a0-9abc-860694dc2e2c
+		summarizeBy: none
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reviews
+		dataType: int64
+		formatString: 0
+		lineageTag: a2506bd0-2447-4701-92b7-a4faf2a84410
+		summarizeBy: sum
+		sourceColumn: Reviews
+
+		annotation SummarizationSetBy = Automatic
+
+	partition reviews_order = m
+		mode: import
+		source =
+				let
+				    Source = reviews,
+				    Grouped = Table.Group(Source, {"order_id"}, {{"review_score", each List.Average([review_score]), type number}, {"Reviews", each Table.RowCount(_), Int64.Type}})
+				in
+				    Grouped
+
+	annotation PBI_ResultType = Table
+
